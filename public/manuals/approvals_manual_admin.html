@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>申請承認管理 管理者マニュアル</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Meiryo UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid #0f766e;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 28px auto 56px;
+      padding: 0 24px;
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .toc ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 18px;
+      font-size: 14px;
+    }
+    .toc a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      font-size: 19px;
+      color: var(--primary);
+    }
+    section h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .callout.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .callout.danger {
+      border-left-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 6px; font-size: 14px; }
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12.5px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 12px 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">対象ユーザー：管理者／承認・発注管理権限ユーザー</div>
+    <h1>申請承認管理 管理者マニュアル</h1>
+    <p>備品要求申請の承認・却下、発注申請の承認・ステータス進行、および在庫連動の運用手順</p>
+  </header>
+
+  <div class="container">
+    <nav class="toc">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#overview">1. 画面の概要とアクセス制御</a></li>
+        <li><a href="#tabs">2. 備品要求申請タブと発注申請タブ</a></li>
+        <li><a href="#workflow">3. ステータス遷移とワークフロー操作</a></li>
+        <li><a href="#stock-tx">4. 承認時の在庫連動トランザクション</a></li>
+        <li><a href="#operations">5. 運用上のチェックポイントと注意事項</a></li>
+      </ul>
+    </nav>
+
+    <section id="overview">
+      <h2>1. 画面の概要とアクセス制御</h2>
+      <p>申請承認管理画面（<code>/approvals</code>）では、従業員から提出された備品要求申請および在庫補充・発注申請を確認し、承認・却下や発注ステータス（発注処理中・発注済み・納入済み・完了など）の進行管理を行います。</p>
+      <div class="callout warn">
+        <strong>アクセス・表示制御に関する留意点：</strong><br />
+        本画面は管理者および承認・発注管理対象ユーザー向けです。<br />
+        なお、総務部所属であっても職域クラスが役職者でない場合は発注申請承認タブや承認操作が制限・非表示となる運用ルールが適用されます。
+      </div>
+    </section>
+
+    <section id="tabs">
+      <h2>2. 備品要求申請タブと発注申請タブ</h2>
+      <p>画面内のタブを切り替えることで、申請種別ごとに一覧を確認・処理できます。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">タブ名称</th>
+            <th style="width: 22%;">対象種別（<code>type</code>）</th>
+            <th style="width: 54%;">主な用途・確認項目</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>備品要求申請承認タブ</strong></td>
+            <td><code>catalog</code>（備品カタログからの要求申請）</td>
+            <td>申請者、対象備品、要求数量、利用目的、希望納期、現在在庫数、現在ステータスを確認し、「承認」または「却下（差戻し）」を行います。</td>
+          </tr>
+          <tr>
+            <td><strong>発注申請承認タブ</strong></td>
+            <td><code>order</code> / <code>form</code>（発注・補充申請）</td>
+            <td>発注対象備品、発注数量、発注先、希望納期、現在ステータスを確認し、「承認」「却下」、および発注後の進行ステータス変更を行います。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="workflow">
+      <h2>3. ステータス遷移とワークフロー操作</h2>
+      <p>申請および発注は以下のステータスに沿って進行します。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">ステータス</th>
+            <th style="width: 18%;">コード値</th>
+            <th style="width: 60%;">状態と管理者の操作内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>下書き</td>
+            <td><code>draft</code></td>
+            <td>申請者が一時保存中の状態です（承認一覧には未提出のため通常表示されません）。</td>
+          </tr>
+          <tr>
+            <td>承認待ち</td>
+            <td><code>pending</code></td>
+            <td>申請・発注が送信された状態です。内容を確認し、「<strong>承認</strong>」または「<strong>却下</strong>」を実行します。</td>
+          </tr>
+          <tr>
+            <td>差戻し（却下）</td>
+            <td><code>rejected</code></td>
+            <td>承認されず差し戻された状態です。申請内容や在庫状況に問題がある場合に選択します。</td>
+          </tr>
+          <tr>
+            <td>承認済み</td>
+            <td><code>approved</code></td>
+            <td>承認が完了した状態です。データベースのトランザクション内で在庫数が更新されます。発注処理へ進める場合は「<strong>発注処理中にする</strong>」を選択します。</td>
+          </tr>
+          <tr>
+            <td>処理中</td>
+            <td><code>processing</code></td>
+            <td>発注手配を進めている状態です。手配完了時に「<strong>発注済みにする</strong>」へ進めます。</td>
+          </tr>
+          <tr>
+            <td>発注済み</td>
+            <td><code>ordered</code></td>
+            <td>発注先への発注が完了した状態です。物品の納入が確認できたら「<strong>納入</strong>」へ進めます。</td>
+          </tr>
+          <tr>
+            <td>受取待ち</td>
+            <td><code>delivered</code></td>
+            <td>納入が完了し、申請者による受取確認待ちの状態です。</td>
+          </tr>
+          <tr>
+            <td>完了</td>
+            <td><code>completed</code></td>
+            <td>申請者の受取完了が確認され、一連のワークフローが完了した状態です。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="stock-tx">
+      <h2>4. 承認時の在庫連動トランザクション</h2>
+      <div class="callout">
+        <strong>在庫反映ルール（トランザクション処理）：</strong><br />
+        ステータスが <code>pending</code> から <code>approved</code> へ遷移する際、データベースのトランザクション内で備品マスタ（<code>items.stock_quantity</code>）が自動更新されます。
+        <ul>
+          <li><strong>備品要求申請（<code>type='catalog'</code>）</strong>：承認時に要求数量が現在在庫数から<strong>減算</strong>されます。</li>
+          <li><strong>発注申請（<code>type='order'</code> / <code>'form'</code>）</strong>：承認時に発注数量が現在在庫数へ<strong>加算</strong>されます。</li>
+        </ul>
+      </div>
+      <div class="callout danger">
+        <strong>重複承認・二重反映の防止：</strong><br />
+        承認処理はトランザクションおよびステータス判定によって制御されています。<br />
+         通信エラーや画面遅延時は一覧を再読み込みして最新ステータスを確認し、誤って二重操作を行わないようご注意ください。
+      </div>
+    </section>
+
+    <section id="operations">
+      <h2>5. 運用上のチェックポイントと注意事項</h2>
+      <ol>
+        <li><strong>在庫数・承認待ち総数の確認</strong>：備品要求申請を承認する際は、現在在庫数や他の承認待ち申請とのバランスを確認してください。</li>
+        <li><strong>却下理由・申請者への案内</strong>：差し戻し（<code>rejected</code>）とする場合は、数量不足や目的・希望納期の確認が必要かなどを申請者に共有するとスムーズです。</li>
+        <li><strong>マルチDB参照（<code>portalsight</code> / <code>supplies</code>）の整合性</strong>：申請者のユーザー情報は親DB（<code>portalsight.users</code>）とアプリケーション層で紐づいているため、<br />ユーザー情報変更後も申請履歴が正しく表示されるか確認してください。</li>
+        <li><strong>ブラウザキャッシュの扱い</strong>：ログオフ時や画面遷移後はブラウザの「戻る」操作による古い表示を防ぐため、最新の画面状態で操作を行ってください。</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>
+    備品管理システム 管理者マニュアル（申請承認管理）
+  </footer>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>備品カタログ ユーザーマニュアル（管理者・総務部向け）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Meiryo UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-bottom: 4px solid #0f766e;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 28px auto 56px;
+      padding: 0 24px;
+    }
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .toc ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 18px;
+      font-size: 14px;
+    }
+    .toc a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      font-size: 19px;
+      color: var(--primary);
+    }
+    section h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .callout.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .callout.danger {
+      border-left-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 6px; font-size: 14px; }
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12.5px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag-admin { background: #e0e7ff; color: #3730a3; }
+    .tag-ga { background: #ccfbf1; color: #115e59; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 12px 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">対象ユーザー：管理者／総務部</div>
+    <h1>備品カタログ ユーザーマニュアル</h1>
+    <p>備品カタログ画面における検索・備品要求申請・在庫確認・発注・マスター管理の操作手順</p>
+  </header>
+
+  <div class="container">
+    <nav class="toc">
+      <h2>目次</h2>
+      <ul>
+        <li><a href="#overview">1. 画面の概要と権限区分</a></li>
+        <li><a href="#table-columns">2. 一覧テーブルの表示項目</a></li>
+        <li><a href="#search-paging">3. 検索フィルターとページネーション</a></li>
+        <li><a href="#request-draft">4. 備品要求申請と下書き管理</a></li>
+        <li><a href="#stock-order">5. 在庫確認・編集・直接発注・CSV入出力</a></li>
+        <li><a href="#workflow-note">6. 承認と在庫増減の留意点</a></li>
+      </ul>
+    </nav>
+
+    <section id="overview">
+      <h2>1. 画面の概要と権限区分</h2>
+      <p>備品カタログ画面では、備品の検索や備品要求申請に加えて、在庫状況の確認や発注登録を行うことができます。<br />管理者と総務部のユーザーとでは利用可能な操作に一部違いがあります。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">機能・操作</th>
+            <th style="width: 18%;">管理者</th>
+            <th style="width: 18%;">総務部ユーザー</th>
+            <th style="width: 40%;">補足</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>検索・10件ページネーション</td>
+            <td>利用可</td>
+            <td>利用可</td>
+            <td>カテゴリ・備品名・型番で絞り込み可能</td>
+          </tr>
+          <tr>
+            <td>備品要求申請・下書き保存</td>
+            <td>利用可</td>
+            <td>利用可</td>
+            <td>要求可能目安を超える申請数量は送信不可（下書きは保存可）</td>
+          </tr>
+          <tr>
+            <td>新規備品登録 / 備品削除</td>
+            <td>利用可</td>
+            <td>非表示</td>
+            <td>マスタの新規追加および不要品目の削除は管理者のみ</td>
+          </tr>
+          <tr>
+            <td>編集・在庫調整 / 編集・在庫確認</td>
+            <td>編集・在庫調整</td>
+            <td>編集・在庫確認</td>
+            <td>モーダル内の入力項目は権限に応じて制御されます</td>
+          </tr>
+          <tr>
+            <td>直接発注（発注ボタン）</td>
+            <td>利用可</td>
+            <td>利用可</td>
+            <td>在庫補充用の発注申請（<code>type='order'</code>）を登録</td>
+          </tr>
+          <tr>
+            <td>CSVエクスポート / インポート</td>
+            <td>利用可</td>
+            <td>利用可</td>
+            <td>備品データの一括出力・一括取り込み</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="table-columns">
+      <h2>2. 一覧テーブルの表示項目</h2>
+      <p>管理者および総務部のユーザーには、在庫管理・発注判断に必要な以下の<strong>8項目</strong>が表示されます。</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">項目名</th>
+            <th style="width: 78%;">内容・確認ポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>カテゴリ</strong></td>
+            <td>備品が属する分類名を表示します（未分類の場合は「未分類」）。</td>
+          </tr>
+          <tr>
+            <td><strong>備品名</strong></td>
+            <td>備品の名称を表示します。</td>
+          </tr>
+          <tr>
+            <td><strong>型番</strong></td>
+            <td>備品の型番を表示します（未設定の場合は <code>-</code>）。</td>
+          </tr>
+          <tr>
+            <td><strong>現在在庫数</strong></td>
+            <td>現在の登録在庫数を表示します。<code>0</code> 以下の場合は赤字で強調されます。また、現在在庫数が安全在庫数を下回る行は薄い赤背景で表示されます。</td>
+          </tr>
+          <tr>
+            <td><strong>承認待ち総数</strong></td>
+            <td>現在 <code>pending</code>（承認待ち）となっている申請数量の合計を表示します。</td>
+          </tr>
+          <tr>
+            <td><strong>安全在庫数</strong></td>
+            <td>発注検討の目安となる安全在庫数を表示します。</td>
+          </tr>
+          <tr>
+            <td><strong>発注先</strong></td>
+            <td>登録されている発注先を表示します（未設定の場合は <code>-</code>）。</td>
+          </tr>
+          <tr>
+            <td><strong>操作</strong></td>
+            <td>「申請する」「編集・在庫調整（または編集・在庫確認）」「発注」、および管理者向けの「削除」ボタンを表示します。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="search-paging">
+      <h2>3. 検索フィルターとページネーション</h2>
+      <ol>
+        <li><strong>検索条件の指定</strong>：「カテゴリ」プルダウン、「備品名」入力欄、「型番」入力欄に条件を入力すると、一覧がリアルタイムで絞り込まれます。</li>
+        <li><strong>条件のリセット</strong>：「検索条件をリセット」ボタンをクリックすると、3つの検索条件がすべてクリアされ、1ページ目に戻ります。</li>
+        <li><strong>ページ切り替え</strong>：一覧は<strong>1ページあたり最大10件</strong>表示されます。画面下部のページ番号ボタン、または「&lt;」「&gt;」ボタンでページを移動できます。</li>
+      </ol>
+    </section>
+
+    <section id="request-draft">
+      <h2>4. 備品要求申請と下書き管理</h2>
+      <h3>4-1. 要求可能数の目安と警告表示</h3>
+      <p>対象備品の「<strong>申請する</strong>」ボタンをクリックすると「備品要求申請」モーダルが開きます。モーダル上部には以下の数値が表示されます。</p>
+      <ul>
+        <li><strong>現在在庫数</strong>：現在の在庫数</li>
+        <li><strong>承認待ち総数</strong>：承認待ち数量の合計</li>
+        <li><strong>要求可能目安</strong>：<code>現在在庫数 - 承認待ち総数</code>（0未満の場合は <code>0</code>）</li>
+      </ul>
+      <div class="callout warn">
+        <strong>要求に応じられない場合の挙動：</strong><br />
+        入力した「数量」が「要求可能目安」を超える場合、モーダル内に警告メッセージが表示され、「申請する」ボタンは無効化されます。数量を減らすか、<strong>「下書き保存」</strong>を利用して一時保存してください。
+      </div>
+
+      <h3>4-2. 下書きの保存・編集・削除</h3>
+      <ul>
+        <li><strong>下書き保存 / 更新</strong>：入力途中の内容でも「下書き保存」（下書き編集中は「下書き更新」）を押すことで下書きとして保存できます。</li>
+        <li><strong>下書き一覧からの再開・削除</strong>：下書きが存在する場合、画面上部の「保存された下書き一覧」から対象をクリックしてモーダルを再開できます。不要な下書きは「削除」ボタンから削除できます。</li>
+        <li><strong>本申請の送信</strong>：「数量」「利用目的」「希望納期」を入力し、「申請する」をクリックすると申請が送信されます。</li>
+      </ul>
+    </section>
+
+    <section id="stock-order">
+      <h2>5. 在庫確認・編集・直接発注・CSV入出力</h2>
+      <ol>
+        <li><strong>直接発注（「発注」ボタン）</strong>：対象行の「発注」ボタンをクリックし、発注数量（1以上の整数）を入力すると、在庫補充用の発注申請（承認待ち・<code>type='order'</code>）が登録されます。</li>
+        <li><strong>編集・在庫調整 / 編集・在庫確認</strong>：対象行の「編集・在庫調整」（管理者）または「編集・在庫確認」（総務部）をクリックするとモーダルが開きます。管理者は備品情報や在庫数・安全在庫数・発注先を更新できます。</li>
+        <li><strong>新規備品登録・削除（管理者のみ）</strong>：画面上部の「新規備品登録」から備品を追加でき、一覧各行の「削除」から備品を削除できます。</li>
+        <li><strong>CSVエクスポート / インポート</strong>：「CSVエクスポート」で現在の備品一覧をCSV形式でダウンロードできます。CSVファイルを選択して「インポート」をクリックすると、備品データを一括登録・更新できます。</li>
+      </ol>
+    </section>
+
+    <section id="workflow-note">
+      <h2>6. 承認と在庫増減の留意点</h2>
+      <div class="callout">
+        <strong>在庫反映タイミング：</strong><br />
+        申請・発注のステータスが「承認済み（<code>approved</code>）」へ遷移した際にデータベースのトランザクション内で在庫数が更新されます。
+        <ul>
+          <li><strong>備品要求申請（<code>type='catalog'</code>）</strong>：承認時に現在在庫数から申請数量が<strong>減算</strong>されます。</li>
+          <li><strong>発注申請（<code>type='order'</code> / <code>'form'</code>）</strong>：承認時に現在在庫数へ発注数量が<strong>加算</strong>されます。</li>
+        </ul>
+      </div>
+      <div class="callout danger">
+        <strong>申請承認管理画面での確認：</strong><br />
+        申請の承認やその後のステータス進行（発注処理中・発注済み・納入済み）は、上部ナビゲーションの「申請承認管理」から行います。
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    備品管理システム ユーザーマニュアル（管理者・総務部向け）
+  </footer>
+</body>
+</html>
